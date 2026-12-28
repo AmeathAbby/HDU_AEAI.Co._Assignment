@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <world name="pjm">
+    <physics type="ode" name="sitl"><max_step_size>0.004</max_step_size><real_time_update_rate>250</real_time_update_rate></physics>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.2 -1</direction>
+    </light>
+    <include>
+      <uri>model://PJM</uri>
+    </include>
+    <gui><camera name="overview"><pose>2 -2.6 14 0 1.245 1.570796</pose></camera></gui>
+  </world>
+</sdf>

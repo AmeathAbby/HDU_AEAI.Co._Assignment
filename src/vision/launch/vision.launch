@@ -1,0 +1,3 @@
+<launch>
+  <node pkg="vision" type="detect.py" name="vision" output="screen"/>
+</launch>

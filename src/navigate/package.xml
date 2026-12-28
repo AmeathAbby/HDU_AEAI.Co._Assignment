@@ -1,0 +1,12 @@
+<package format="2">
+  <name>navigate</name>
+  <version>0.1.0</version>
+  <description>Gazebo patrol: navigate</description>
+  <maintainer email="ameath@localhost.localdomain">ameath</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+</package>

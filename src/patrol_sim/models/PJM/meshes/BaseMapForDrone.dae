@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-12-01T23:43:28.521325</created>
+    <modified>2026-12-01T23:43:28.521328</modified>
+    <unit name="meter" meter="1.0" />
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_images>
+    <image id="COVER__MAP.png" name="COVER__MAP.png">
+      <init_from>cover_map.png</init_from>
+    </image>
+  </library_images>
+  <library_effects>
+    <effect id="&#26448;&#36136;-effect" name="&#26448;&#36136;-effect">
+      <profile_COMMON>
+        <newparam sid="COVER__MAP.png-surface">
+          <surface type="2D">
+            <init_from>COVER__MAP.png</init_from>
+            <format>A8R8G8B8</format>
+          </surface>
+        </newparam>
+        <newparam sid="COVER__MAP.png-sampler">
+          <sampler2D>
+            <source>COVER__MAP.png-surface</source>
+          </sampler2D>
+        </newparam>
+        <technique sid="common">
+          <phong>
+            <diffuse>
+              <texture texture="COVER__MAP.png-sampler" texcoord="ACTIVE_UV" />
+            </diffuse>
+            <reflective>
+              <color>1 1 1 1.0</color>
+            </reflective>
+            <reflectivity>
+              <float>0.5</float>
+            </reflectivity>
+            <transparency>
+              <float>1.0</float>
+            </transparency>
+          </phong>
+        </technique>
+        <extra>
+          <technique profile="GOOGLEEARTH">
+            <double_sided>1</double_sided>
+          </technique>
+        </extra>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="&#24179;&#38754;-mesh" name="&#24179;&#38754;">
+      <mesh>
+        <source id="&#24179;&#38754;-mesh-positions">
+          <float_array count="30" id="&#24179;&#38754;-mesh-positions-array">-1 -1 0 1 -1 0 -1 1 0 1 1 0 -1 -1 3 1 -1 3 -1 1 3 1 1 3 -1 -1 3 1 -1 3</float_array>
+          <technique_common>
+            <accessor count="10" source="#&#24179;&#38754;-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="&#24179;&#38754;-mesh-normals">
+          <float_array count="15" id="&#24179;&#38754;-mesh-normals-array">0 0 1 0 -1 -0 -1 0 -0 1 0 0 0 1 0</float_array>
+          <technique_common>
+            <accessor count="5" source="#&#24179;&#38754;-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="&#24179;&#38754;-mesh-map-0">
+          <float_array count="40" id="&#24179;&#38754;-mesh-map-0-array">0 0 1 0 1 1 0 1 0 1 1 1 1 1 0 1 1 1 1 0 1 0 1 1 0 0 0 1 0 1 0 0 1 0 0 0 0 0 1 0</float_array>
+          <technique_common>
+            <accessor count="20" source="#&#24179;&#38754;-mesh-map-0-array" stride="2">
+              <param type="float" name="S" />
+              <param type="float" name="T" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="&#24179;&#38754;-mesh-positions-vertices">
+          <input semantic="POSITION" source="#&#24179;&#38754;-mesh-positions" />
+        </vertices>
+        <triangles count="10" material="&#26448;&#36136;-material">
+          <input offset="0" semantic="VERTEX" source="#&#24179;&#38754;-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#&#24179;&#38754;-mesh-normals" />
+          <input offset="2" semantic="TEXCOORD" source="#&#24179;&#38754;-mesh-map-0" set="0" />
+          <p>0 0 0 1 0 1 3 0 2 0 0 0 3 0 2 2 0 3 2 1 4 3 1 5 7 1 6 2 1 4 7 1 6 6 1 7 3 2 8 1 2 9 5 2 10 3 2 8 5 2 10 7 2 11 0 3 12 2 3 13 6 3 14 0 3 12 6 3 14 4 3 15 1 4 16 0 4 17 8 4 18 1 4 16 8 4 18 9 4 19</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names>
+            <name name="UV&#36148;&#22270;" refid="&#24179;&#38754;-mesh-map-0" type="UV" />
+          </layer_names>
+        </technique>
+      </extra>
+    </geometry>
+  </library_geometries>
+  <library_materials>
+    <material id="&#26448;&#36136;-material" name="&#26448;&#36136;">
+      <instance_effect url="#&#26448;&#36136;-effect" />
+    </material>
+  </library_materials>
+  <library_visual_scenes>
+    <visual_scene id="Scene">
+      <node id="map" name="map">
+        <matrix sid="transform">5.0 0.0 0.0 2.0 0.0 5.0 0.0 2.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#&#24179;&#38754;-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="&#26448;&#36136;-material" target="#&#26448;&#36136;-material">
+                <bind_vertex_input semantic="ACTIVE_UV" input_semantic="TEXCOORD" input_set="0" />
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene" />
+  </scene>
+  <extra>
+    <technique profile="BLENDER028">
+      <id_prefixes>
+        <prefix name="ARMATURE" value="AR-" />
+        <prefix name="CAMERA" value="CA-" />
+        <prefix name="EMPTY" value="EM-" />
+        <prefix name="LAMP" value="LA-" />
+        <prefix name="MATERIAL" value="MA-" />
+        <prefix name="MESH" value="ME-" />
+        <prefix name="OBJECT" value="OB-" />
+        <prefix name="SCENE" value="SCE-" />
+      </id_prefixes>
+    </technique>
+  </extra>
+</COLLADA>

@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="iris_rgbd">
+    <include>
+      <uri>model://iris</uri>
+      <name>iris</name>
+    </include>
+
+    <link name="camera_link">
+      <pose>0 0 -0.10 0 1.570796 0</pose>
+      <inertial>
+        <mass>0.01</mass>
+        <inertia>
+          <ixx>0.000004</ixx>
+          <iyy>0.000004</iyy>
+          <izz>0.000004</izz>
+        </inertia>
+      </inertial>
+
+      <sensor name="rgbd_camera" type="depth">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <camera>
+          <horizontal_fov>2.0</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip><near>0.1</near><far>4.0</far></clip>
+        </camera>
+
+        <plugin name="rgbd_ros" filename="libgazebo_ros_openni_kinect.so">
+          <cameraName>camera</cameraName>
+          <imageTopicName>/camera/rgb/image_raw</imageTopicName>
+          <depthImageTopicName>/camera/depth/image_raw</depthImageTopicName>
+          <pointCloudTopicName>/camera/depth/points</pointCloudTopicName>
+          <frameName>camera_optical_frame</frameName>
+          <pointCloudCutoff>0.1</pointCloudCutoff>
+          <pointCloudCutoffMax>4.0</pointCloudCutoffMax>
+        </plugin>
+      </sensor>
+    </link>
+
+    <joint name="camera_mount" type="fixed">
+      <parent>iris::base_link</parent>
+      <child>camera_link</child>
+    </joint>
+  </model>
+</sdf>

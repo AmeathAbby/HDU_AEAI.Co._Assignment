@@ -1,0 +1,7 @@
+<launch>
+  <arg name="set_round_boundary" default="1111"/>
+  <rosparam file="$(find navigate)/config/mission.yaml" ns="mission"/>
+  <node pkg="navigate" type="planner.py" name="navigate" output="screen" required="true">
+    <param name="set_round_boundary" type="str" value="$(arg set_round_boundary)"/>
+  </node>
+</launch>
